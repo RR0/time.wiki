@@ -52,3 +52,22 @@ classDiagram
     }
     DateComponent <|-- Second
 ```
+
+## Parsing
+Each date calendar[](https://github.com/RR0/time/wiki/Duration) (year, month, day) and time (hour, minute, second) component can also be individually instantiated.
+```js
+import { Level2Year as EdtfYear } from "@rr0/time/level2/year/index.mjs"
+
+const inTheFifities = EdtfYear.fromString("195X")
+```
+
+#### Programmatic API
+Each date calendar and time component can be individually instantiated.
+```js
+import { Level2Year as EdtfYear } from "@rr0/time/level2/year/index.mjs"
+
+const someYear = new EdtfYear(1985)
+someYear.value  // "1985"
+const currentYear = EdtfYear.newInstance()
+someYear.value  // Displays current year
+```

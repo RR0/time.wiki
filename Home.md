@@ -1,7 +1,8 @@
 Welcome to the time wiki!
 
 # Packages
-The API is split in level-specific sub-packages.
+
+To reflect the EDTF standard levels, the API is split in level-specific sub-packages.
 
 ```mermaid
 classDiagram
@@ -37,6 +38,7 @@ classDiagram
     Level0Interval <|-- Level1Interval
     Level1Interval <|-- Level2Interval
 ```
+
 You can use `Level0Date` only for instance, but using `Level2Date` will implicitly rely on `Level1Date` which implicitly rely on `Level0Date`,
 as each of those standards are extending one on another.
 
@@ -46,7 +48,6 @@ as each of those standards are extending one on another.
 classDiagram
     namespace level0 {
         class Level0Duration {
-            
         }
         class Level0Date {
             year?
@@ -108,4 +109,26 @@ classDiagram
     Level0Date --> Level0Second: second?
     Level0Date <|-- Level1Date
     Level1Date <|-- Level2Date
+```
+
+## Imports
+
+To allow using only what you need, the API is exported per level.
+
+You can import a type from its precise location:
+
+```js
+import { Level2Date } from "@rr0/time/src/level2/date/Level2Date.mjs"
+```
+
+or from package root (but it will load all code):
+
+```js
+import { Level2Date } from "@rr0/time"
+```
+
+You can also add the alias of your choice to an imported type:
+
+```js
+import { Level2Date as EdtfDate } from "@rr0/time"
 ```
