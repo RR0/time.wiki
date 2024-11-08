@@ -98,9 +98,9 @@ classDiagram
     Level0Component <|-- Level0Hour
     Level0Component <|-- Level0Minute
     Level0Component <|-- Level0Second
-    Level0Component --> CalendarUnit: unit
-    CalendarUnit --> CalendarUnit: subUnit
-    CalendarUnit --> EDTFValidator: validator
+    Level0Component --> TimeUnit: unit
+    TimeUnit --> TimeUnit: subUnit
+    TimeUnit --> EDTFValidator: validator
     Level0Date --> Level0Year: year?
     Level0Date --> Level0Month: month?
     Level0Date --> Level0Day: day?

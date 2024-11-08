@@ -17,11 +17,11 @@ classDiagram
 
 ## Parsing
 
-You can select the API level you want to use. For example using level 0:
+You can select the API level you want to use. For example:
 ```js
 import {Level2Duration as Duration} from "@rr0/time"
 
 const aroundTenMinutes = Duration.fromString("P10M~")
-aroundTenMinutes.value            // 10 * GregorianCalendar.minute.duration
+aroundTenMinutes.value            // 10 * Level0TimeUnits.minute.duration
 aroundTenMinutes.toSpec().minutes // 10
 ```
