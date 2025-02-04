@@ -1,23 +1,11 @@
-A date component is a `value` with a `unit`, which allows only valid values.
+A date component is a `value` with a [`unit`](https://github.com/RR0/time/wiki/Date) (year, month, etc.), which allows only valid values.
 
 ```mermaid
 classDiagram
-    class Validator {
-        name: string
-        validate(value: number): boolean
-    }
     class DateComponent {
         value: number
     }
     DateComponent --> Unit: unit
-    class Unit {
-        name: string
-        min: number
-        max: number
-        duration(): number
-    }
-    Unit --> Unit: subUnit
-    Unit --> Validator: validator
 ```
 
 Each specialization of DateComponent:
